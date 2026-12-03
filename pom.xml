@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>tn.fss.exam</groupId>
+    <artifactId>exam-scheduler</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>Smart Exam Scheduler</name>
+    <description>Mini-projet SOA LSI3 - XML, SOAP (Jakarta XML Web Services + JAXB), REST (Jersey + JPA)</description>
+
+    <modules>
+        <module>exam-core</module>
+        <module>exam-xml</module>
+        <module>exam-soap</module>
+        <module>exam-rest</module>
+        <module>exam-gui</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <jakarta.ws.version>4.0.2</jakarta.ws.version>
+        <jaxws.rt.version>4.0.2</jaxws.rt.version>
+        <jakarta.jws.version>3.0.0</jakarta.jws.version>
+        <jakarta.bind.version>4.0.2</jakarta.bind.version>
+        <jaxb.runtime.version>4.0.5</jaxb.runtime.version>
+        <jersey.version>3.1.9</jersey.version>
+        <hibernate.version>6.4.4.Final</hibernate.version>
+        <jakarta.persistence.version>3.1.0</jakarta.persistence.version>
+        <mysql.version>8.4.0</mysql.version>
+        <jackson.version>2.17.2</jackson.version>
+        <javafx.version>21.0.5</javafx.version>
+        <junit.version>5.10.2</junit.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>tn.fss.exam</groupId>
+                <artifactId>exam-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>tn.fss.exam</groupId>
+                <artifactId>exam-soap</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Document volontairement invalide, pour la demonstration : chaque erreur viole une restriction du XSD -->
+<timetable academicYear="2026/27" semester="S3">
+    <session id="1">
+        <date>15-01-2027</date>
+        <start>09:00:00</start>
+        <end>11:00:00</end>
+        <room id="3"><name>Salle 101</name><capacity>-5</capacity></room>
+        <teacher id="2"><firstName>Hela</firstName><lastName>Hakim</lastName><email>pas-un-email</email></teacher>
+        <group id="1"><name>lsi3</name><size>35</size></group>
+        <subject id="1"><code>SOA</code><title>Architecture SOA et services web</title></subject>
+    </session>
+</timetable>

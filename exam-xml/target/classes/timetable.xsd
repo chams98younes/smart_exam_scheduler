@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schema XSD 1.0 du planning d'examens (Smart Exam Scheduler).
+  Valide la structure, les types et les restrictions de valeurs.
+  Remarque : la regle "heure de debut < heure de fin" ne s'exprime pas en XSD 1.0 (elle necessiterait
+  xs:assert de XSD 1.1) ; elle est controlee par la couche metier (SchedulingService) et par la base (CHECK).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+    <!-- ===== Types simples avec restrictions ===== -->
+    <xs:simpleType name="GroupNameType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,5}[0-9]"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SubjectCodeType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CapacityType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[a-z]{2,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NameType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="60"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AcademicYearType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4}-[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SemesterType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="S1"/>
+            <xs:enumeration value="S2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===== Types complexes ===== -->
+    <xs:complexType name="RoomType">
+        <xs:sequence>
+            <xs:element name="name" type="NameType"/>
+            <xs:element name="capacity" type="CapacityType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="TeacherType">
+        <xs:sequence>
+            <xs:element name="firstName" type="NameType"/>
+            <xs:element name="lastName" type="NameType"/>
+            <xs:element name="email" type="EmailType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="GroupType">
+        <xs:sequence>
+            <xs:element name="name" type="GroupNameType"/>
+            <xs:element name="size" type="CapacityType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="SubjectType">
+        <xs:sequence>
+            <xs:element name="code" type="SubjectCodeType"/>
+            <xs:element name="title" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="SessionType">
+        <xs:sequence>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="start" type="xs:time"/>
+            <xs:element name="end" type="xs:time"/>
+            <xs:element name="room" type="RoomType"/>
+            <xs:element name="teacher" type="TeacherType"/>
+            <xs:element name="group" type="GroupType"/>
+            <xs:element name="subject" type="SubjectType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <!-- ===== Element racine ===== -->
+    <xs:element name="timetable">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="session" type="SessionType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="academicYear" type="AcademicYearType" use="required"/>
+            <xs:attribute name="semester" type="SemesterType" use="required"/>
+        </xs:complexType>
+
+        <!-- Unicite des identifiants de seance -->
+        <xs:unique name="uniqueSessionId">
+            <xs:selector xpath="session"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>

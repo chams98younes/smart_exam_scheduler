@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timetable academicYear="2026-2027" semester="S1">
+    <session id="1">
+        <date>2027-01-15</date>
+        <start>09:00:00</start>
+        <end>11:00:00</end>
+        <room id="3"><name>Salle 101</name><capacity>40</capacity></room>
+        <teacher id="2"><firstName>Hela</firstName><lastName>Hakim</lastName><email>hela.hakim@fss.tn</email></teacher>
+        <group id="1"><name>LSI3</name><size>35</size></group>
+        <subject id="1"><code>SOA</code><title>Architecture SOA et services web</title></subject>
+    </session>
+    <session id="2">
+        <date>2027-01-15</date>
+        <start>09:00:00</start>
+        <end>11:00:00</end>
+        <room id="4"><name>Salle 102</name><capacity>40</capacity></room>
+        <teacher id="3"><firstName>Nader</firstName><lastName>Benhmed</lastName><email>nader.benhmed@fss.tn</email></teacher>
+        <group id="2"><name>LSI2</name><size>38</size></group>
+        <subject id="2"><code>BDD</code><title>Bases de donnees avancees</title></subject>
+    </session>
+    <session id="3">
+        <date>2027-01-15</date>
+        <start>14:00:00</start>
+        <end>16:00:00</end>
+        <room id="1"><name>Amphi A</name><capacity>200</capacity></room>
+        <teacher id="4"><firstName>Sami</firstName><lastName>Trabelsi</lastName><email>sami.trabelsi@fss.tn</email></teacher>
+        <group id="3"><name>LSI1</name><size>120</size></group>
+        <subject id="5"><code>MATH</code><title>Mathematiques pour l'informatique</title></subject>
+    </session>
+    <session id="4">
+        <date>2027-01-16</date>
+        <start>09:00:00</start>
+        <end>11:00:00</end>
+        <room id="3"><name>Salle 101</name><capacity>40</capacity></room>
+        <teacher id="1"><firstName>Corinne Amel</firstName><lastName>Zayani</lastName><email>amel.zayani@fss.tn</email></teacher>
+        <group id="1"><name>LSI3</name><size>35</size></group>
+        <subject id="3"><code>JAVA</code><title>Programmation Java</title></subject>
+    </session>
+    <session id="5">
+        <date>2027-01-17</date>
+        <start>10:00:00</start>
+        <end>12:00:00</end>
+        <room id="5"><name>Salle Info 1</name><capacity>30</capacity></room>
+        <teacher id="5"><firstName>Ines</firstName><lastName>Mekki</lastName><email>ines.mekki@fss.tn</email></teacher>
+        <group id="4"><name>LCS3</name><size>28</size></group>
+        <subject id="4"><code>RES</code><title>Reseaux informatiques</title></subject>
+    </session>
+</timetable>
